@@ -1,0 +1,11 @@
+{
+    "@@locale": "en",
+    "patientLogin": "PATIENT LOGIN",
+    "caregiverLogin": "CAREGIVER LOGIN",
+    "assistantTitle": "Your Assistant",
+    "assistantSubtitle": "Tap a button to get help",
+    "whoIsThis": "Who is\nThis?",
+    "whatIsThis": "What is\nThis?",
+    "myMedicines": "My\nMedicines",
+    "helpHome": "Help /\nHome"
+  }

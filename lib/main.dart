@@ -1,6 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'l10n/app_localizations.dart';
+import 'firebase_options.dart';
+import 'screens/asistan_ekrani.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+    debugPrint("🚀 Firebase başarıyla bağlandı!");
+  } catch (e) {
+    debugPrint("❌ Firebase başlatılırken hata oluştu: $e");
+  }
+
   runApp(const AlzheimerApp());
 }
 
@@ -10,73 +26,26 @@ class AlzheimerApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false, // Sağ üstteki "debug" yazısını kaldırır
-      title: 'NP-Bilişsel Koruyucu',
+      debugShowCheckedModeBanner: false,
+      title: 'Can Yoldaşım',
+      
+      // Çoklu dil yapılandırması
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('tr'), // Dil tercihini buradan yönetebilirsin
+
       theme: ThemeData(
-        // Uygulamanın ana rengini mavi yaptık (güven verir ve nettir)
-        primarySwatch: Colors.blue,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue.shade900),
+        useMaterial3: true,
       ),
-      home: const GirisEkrani(),
-    );
-  }
-}
-
-class GirisEkrani extends StatelessWidget {
-  const GirisEkrani({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      // Üst barı şimdilik sade tuttuk
-      appBar: AppBar(
-        title: const Text("NP-Bilişsel Koruyucu"),
-        centerTitle: true,
-      ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center, // Butonları dikeyde ortalar
-            children: [
-              // HASTA GİRİŞ BUTONU
-              SizedBox(
-                width: double.infinity, // Ekranı enlemesine kaplar
-                height: 100, // Buton boyunu büyüttük
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue.shade900, // Lacivert (Yüksek kontrast)
-                    foregroundColor: Colors.white, // Beyaz yazı
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-                  ),
-                  onPressed: () {
-                    print("Hasta girişi tıklandı");
-                  },
-                  child: const Text("HASTA GİRİŞİ", style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
-                ),
-              ),
-              
-              const SizedBox(height: 40), // İki buton arasına boşluk koyduk
-
-              // YAKIN GİRİŞ BUTONU
-              SizedBox(
-                width: double.infinity,
-                height: 100,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.teal.shade700, // Farklı bir net renk
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-                  ),
-                  onPressed: () {
-                    print("Yakın girişi tıklandı");
-                  },
-                  child: const Text("YAKIN GİRİŞİ", style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+      
+      // Uygulama doğrudan asistan ekranı ile açılır
+      home: const AsistanEkrani(), 
     );
   }
 }
